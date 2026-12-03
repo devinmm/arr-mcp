@@ -1,0 +1,28 @@
+services:
+  radarr-mcp:
+    build: .
+    image: radarr-mcp:local
+    container_name: radarr-mcp
+    restart: unless-stopped
+    env_file: .env
+    # Radarr runs natively on the host, so reach it through the host gateway.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - traefik
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=traefik
+      # Only the secret path is routed; everything else 404s at Traefik.
+      - traefik.http.routers.radarr-mcp.rule=Host(`${PUBLIC_HOSTNAME}`) && PathPrefix(`/${MCP_SECRET_PATH}/`)
+      - traefik.http.routers.radarr-mcp.entrypoints=websecure
+      - traefik.http.routers.radarr-mcp.tls=true
+      - traefik.http.routers.radarr-mcp.tls.certresolver=cloudflare
+      - traefik.http.routers.radarr-mcp.middlewares=radarr-mcp-anthropic-only
+      # Claude's connector traffic comes from Anthropic's egress range only.
+      - traefik.http.middlewares.radarr-mcp-anthropic-only.ipallowlist.sourcerange=160.79.104.0/21
+      - traefik.http.services.radarr-mcp.loadbalancer.server.port=8000
+
+networks:
+  traefik:
+    external: true
