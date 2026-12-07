@@ -8,6 +8,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY server.py smoke_test.py ./
+COPY arr_mcp ./arr_mcp
 RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin app
 USER app
 
