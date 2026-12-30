@@ -35,7 +35,7 @@ CATALOG = {
              "seasons": _seasons(8), "seriesType": "standard", "overview": "Seven noble families..."},
 }
 LIBRARY = {
-    121361: {**CATALOG[121361], "id": 9, "monitored": True, "path": "/mnt/pool/tv/Game of Thrones",
+    121361: {**CATALOG[121361], "id": 9, "monitored": True, "path": "/media/tv/Game of Thrones",
              "seasons": _seasons(8, have={1: 10, 2: 10, 3: 4}), "added": "2025-03-01T00:00:00Z",
              "nextAiring": None, "previousAiring": "2019-05-20T01:00:00Z",
              "statistics": {"seasonCount": 8, "episodeFileCount": 24, "episodeCount": 80,
@@ -102,7 +102,7 @@ async def qualityprofile(request):
 
 @auth
 async def rootfolder(request):
-    return JSONResponse([{"id": 1, "path": "/mnt/pool/tv", "freeSpace": 347_000_000_000_000, "accessible": True}])
+    return JSONResponse([{"id": 1, "path": "/media/tv", "freeSpace": 20_000_000_000_000, "accessible": True}])
 
 
 @auth

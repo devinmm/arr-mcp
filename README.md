@@ -1,7 +1,7 @@
 # arr-mcp
 
 A small remote MCP server that lets Claude search for and add movies (Radarr) and TV shows (Sonarr).
-Runs as a container on `plex`, sits behind Traefik, and is added to Claude as a custom connector.
+Runs as a Docker container behind Traefik, and is added to Claude as a custom connector.
 
 Each service is optional: set its API key to turn its tools on.
 
@@ -99,7 +99,7 @@ Layout: `arr_mcp/core.py` (shared client and formatting), `arr_mcp/radarr.py`, `
 ## Troubleshooting
 
 - **"Can't reach Radarr/Sonarr":** both run natively on the host. If `ufw` is on, allow the Docker bridge:
-  `sudo ufw allow from 172.16.0.0/12 to any port 7878,8989 proto tcp`. Or use `http://192.168.1.117:<port>`.
-- **Claude can't connect (403):** Traefik is seeing a different source IP. If the DNS record is proxied through Cloudflare (orange cloud), set it to DNS-only. Same if you later route through the Pangolin VPS.
+  `sudo ufw allow from 172.16.0.0/12 to any port 7878,8989 proto tcp`. Or use `http://<server LAN IP>:<port>`.
+- **Claude can't connect (403):** Traefik is seeing a different source IP. If the DNS record is proxied through Cloudflare (orange cloud), set it to DNS-only. Same if you put another proxy or tunnel in front of Traefik.
 - **401 from a service:** wrong API key for that service.
 - **Logs:** `docker compose logs -f arr-mcp` shows each search and add.
