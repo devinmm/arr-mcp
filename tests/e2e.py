@@ -80,7 +80,7 @@ async def sonarr_tests(c):
     check("sonarr POST body", post["addOptions"] == {"monitor": "future", "searchForMissingEpisodes": True,
           "searchForCutoffUnmetEpisodes": False} and post["monitored"] is True and post["seasonFolder"] is True
           and post["seriesType"] == "standard" and post["qualityProfileId"] == 6 and post["languageProfileId"] == 1
-          and post["rootFolderPath"] == "/mnt/pool/tv" and "id" not in post)
+          and post["rootFolderPath"] == "/media/tv" and "id" not in post)
     again = await call(c, "add_series", {"tvdb_id": 81189})
     check("re-add is a no-op", again["result"] == "already_in_library")
     await call(c, "add_series", {"tvdb_id": 99999}, expect_error=True)

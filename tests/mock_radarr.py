@@ -26,7 +26,7 @@ CATALOG = {
 LIBRARY: dict[int, dict] = {
     438631: {**CATALOG[438631], "id": 7, "monitored": True, "hasFile": True, "sizeOnDisk": 12_400_000_000,
              "movieFile": {"quality": {"quality": {"name": "Bluray-1080p"}}}, "minimumAvailability": "released",
-             "isAvailable": True, "added": "2026-10-01T12:00:00Z", "path": "/mnt/pool/movies/Dune (2021)"},
+             "isAvailable": True, "added": "2026-10-01T12:00:00Z", "path": "/media/movies/Dune (2021)"},
 }
 COMMANDS = []
 LAST_POST = {}
@@ -90,8 +90,8 @@ async def qualityprofile(request):
 
 @auth
 async def rootfolder(request):
-    return JSONResponse([{"id": 1, "path": "/mnt/pool/movies", "freeSpace": 41_300_000_000_000, "accessible": True},
-                         {"id": 2, "path": "/mnt/pool/kids-movies/", "freeSpace": 41_300_000_000_000, "accessible": True}])
+    return JSONResponse([{"id": 1, "path": "/media/movies", "freeSpace": 20_000_000_000_000, "accessible": True},
+                         {"id": 2, "path": "/media/kids-movies/", "freeSpace": 20_000_000_000_000, "accessible": True}])
 
 
 QUEUE_ITEM = {"movieId": None, "title": "The.Matrix.1999.1080p", "status": "downloading",
